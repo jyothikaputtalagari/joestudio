@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JoeShop</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- fav icon as inline SVG to avoid external files -->
+  <meta name="description" content="Polished front-end e-commerce demo built with HTML, CSS & JS." />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brand">JoeShop</div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search products..." />
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
+        <button class="cart-btn" id="cartBtn">
+          <span class="cart-count" id="cartCount">0</span>
+          🛒
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>JoeShop - curated & cozy</h1>
+        <p>We curate a collection of handpicked items, designed to bring cozy, minimalist style to your everyday life.</p>
+        <a class="cta" href="#products">Shop the collection</a>
+      </div>
+      <img src="logo.png" alt="logo" />
+    </div>
+  </section>
+
+  <!-- FILTERS / SORT -->
+  <section class="controls-bar container">
+    <div class="filter-group">
+      <label>Category
+        <select id="categoryFilter">
+          <option value="all">All</option>
+          <option value="clothing">Clothing</option>
+          <option value="accessories">Accessories</option>
+          <option value="shoes">Shoes</option>
+        </select>
+      </label>
+
+      <label>Sort
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Top Rated</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="filter-actions">
+      <button id="clearFilters" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container" id="products">
+    <section id="productsGrid" class="products-grid" aria-live="polite">
+      <!-- Products are injected here via JS -->
+    </section>
+  </main>
+
+  <!-- CART SLIDE-OUT -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="icon-btn">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- Cart items injected by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="totals">
+        <div>Subtotal</div>
+        <div id="cartSubtotal">₹0.00</div>
+      </div>
+      <button id="checkoutBtn" class="primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- OVERLAY for modal and cart -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="product-modal" role="dialog" aria-hidden="true">
+    <button id="closeModal" class="modal-close">✖</button>
+    <div class="modal-inner container">
+      <div class="modal-images">
+        <img id="modalImage" src="" alt="Product image" />
+      </div>
+      <div class="modal-info">
+        <h2 id="modalTitle">Product Title</h2>
+        <div class="rating" id="modalRating">⭐⭐⭐⭐☆</div>
+        <p id="modalPrice">₹0</p>
+        <p id="modalDesc">Description</p>
+
+        <div class="qty-row">
+          <label>Qty</label>
+          <input id="modalQty" type="number" min="1" value="1" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="modalAdd" class="primary">Add to cart</button>
+          <button id="modalWishlist" class="ghost">♡ Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+  <p>&copy; 2025 JoeShop.<span class="heart">❤</span></p>
+  </footer>
+  <button id="backToTopBtn" class="back-to-top" title="Go to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
